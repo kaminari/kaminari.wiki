@@ -27,7 +27,49 @@ end
 As AR::Base#all returns an Array unlike DM, you can not do this:
 ```ruby
 User.all.page 2
-NoMethodError: undefined method `page' for #<Array:0x1017a9e80>
+#=> NoMethodError: undefined method `page' for #<Array:0x1017a9e80>
 ```
 
 Let me tell you once again, AR::Base#all returns an Array. This is an FAQ, but not my fault!
+
+## How to "autopagerize" my views?
+I guess you're all heavy addict of the life-changing [autopagerize](http://userscripts.org/scripts/show/8551) browser extension, right?
+So, here's a recipe that makes your website "autopagerizing".
+
+1. surround your repeating contents by a div with class="autopagerize_page_element"
+```
+.autopagerize_page_element
+  <div> or <table> or <whatever>
+    - @books.each do |book|   or something
+```
+
+2. place a paginate helper below
+
+That's all. You'll realize your app starts working like Twitter! It's paginating without clicking on any links! (so far as you're using  "autopagirized" browser)
+
+## POST links?
+I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for pagerizing. Then,
+
+1. pass :method => :post option to the paginator
+```
+<%= paginate @users, :method => :post %>
+```
+
+2. override the Link partials to pass the method value to link_to helper
+```ruby
+= link_to page, url, :method => method
+```
+OK? Works?
+
+## How to paginate an Array?
+I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs, but what if you have to pagerize something that is not an AR::Relation?
+OK, don't worry. You're using Ruby. 
+```ruby
+arr = (1..100).to_a
+page, per_page = 1, 10
+arr[((page - 1) * per_page)...(page * per_page)] #=> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+page, per_page = 2, 10
+arr[((page - 1) * per_page)...(page * per_page)] #=> [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+```
+
+Who needs a special gem or plugin just for doing this?
