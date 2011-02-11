@@ -62,7 +62,7 @@ I never recommend you to do this. It's a horribly bad design. But you may someti
 ```
 OK? Works?
 
-## ☇ How to paginate an Array?
+## ☇ How to paginate an Array? I need `page` and `per` for Array class
 I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to pagerize something that is not an AR::Relation?
 OK, don't worry. You're using Ruby. 
 ```ruby
@@ -75,7 +75,7 @@ arr[((page - 1) * per_page)...(page * per_page)] #=> [11, 12, 13, 14, 15, 16, 17
 
 Who needs a special gem or plugin just for doing this?
 
-## ☇ But I still want to paginate an Array by any means
+## ☇ But I still want to paginate an Array by any means. How can I render the paginator?
 OK, You're using Ruby. Something like this would do the work. Perhaps.
 ```ruby
     @users = User.order(:created_at).page(params[:page]).all
