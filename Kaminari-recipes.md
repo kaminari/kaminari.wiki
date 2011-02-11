@@ -49,7 +49,7 @@ So, here's a recipe that makes your website "autopagerizing".
 That's all. You'll realize your app starts working like Twitter! Hey, what a WEB 2.0!! It's paginating without clicking on any links! (so far as you're using  "autopagirized" browser)
 
 ## ☇ POST links?
-I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable stupid situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for pagerizing. Oh, dear. Then,
+I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable stupid situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for paginating. Oh, dear. Then,
 
 1. pass :method => :post option to the paginator
 ```
