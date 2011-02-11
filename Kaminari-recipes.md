@@ -1,5 +1,6 @@
 ## Don't forget to add an order scope
-Kaminari internally uses AR's limit and offset. That means, uses limit and offset clause on SQL query. So, be sure to chain with an order scope. For those of you who aren't sure what I mean, the following document clearly explains you the reason.
+Kaminari internally uses AR's `limit` and `offset`. That means, uses `limit` and `offset` clause on SQL query. So, make sure to chain your pagination query with an order scope. For those of you who aren't sure what I mean, the following document will help you understand the point.
+
 [http://www.postgresql.org/docs/9.0/static/sql-select.html#SQL-LIMIT ](http://www.postgresql.org/docs/9.0/static/sql-select.html#SQL-LIMIT )
 > When using LIMIT, it is a good idea to use an ORDER BY clause that constrains the result rows into a unique order. Otherwise you will get an unpredictable subset of the query's rows — you might be asking for the tenth through twentieth rows, but tenth through twentieth in what ordering? You don't know what ordering unless you specify ORDER BY.
 
@@ -8,7 +9,7 @@ As Kaminari's paginating scope is just an ordinal AR scope, you can do that in q
 Book.order('published_at').page(3).per(10)
 ```
 
-Of course default_scope works great with Kaminari for this purpose.
+Of course `default_scope` works great with Kaminari for this purpose.
 ```ruby
 class Book < ActiveRecord::Base
   default_scope order('published_at')
@@ -16,7 +17,7 @@ end
 ```
 
 ## Specifying default per_page
-Since version 0.9.6, you can specify default per_page value per each model using a declarative DSL method "paginates_per".
+Since version 0.9.6, you can specify default `per_page` value per each model using a declarative DSL method `paginates_per`.
 ```ruby
 class Book < ActiveRecord::Base
   paginates_per 50
@@ -24,13 +25,13 @@ end
 ```
 
 ## AR::Base#all is not a scope!
-As AR::Base#all returns an Array unlike DM, you can not do this:
+As `AR::Base#all` unfortunately returns an Array unlike DM, you can not do this:
 ```ruby
 User.all.page 2
 #=> NoMethodError: undefined method `page' for #<Array:0x1017a9e80>
 ```
 
-Let me tell you once again, AR::Base#all returns an Array. This is an FAQ, but not my fault!
+Let me tell you once again, `AR::Base#all` returns an Array. This is an FAQ, but not my fault!
 
 ## How to "autopagerize" my views?
 I guess you're all heavy addict of the life-changing [autopagerize](http://userscripts.org/scripts/show/8551) browser extension, right?
@@ -45,24 +46,24 @@ So, here's a recipe that makes your website "autopagerizing".
 
 2. place a paginate helper below
 
-That's all. You'll realize your app starts working like Twitter! It's paginating without clicking on any links! (so far as you're using  "autopagirized" browser)
+That's all. You'll realize your app starts working like Twitter! Hey, what a WEB 2.0!! It's paginating without clicking on any links! (so far as you're using  "autopagirized" browser)
 
 ## POST links?
-I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for pagerizing. Then,
+I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for pagerizing. Oh, dear. Then,
 
 1. pass :method => :post option to the paginator
 ```
 <%= paginate @users, :method => :post %>
 ```
 
-2. override the Link partials to pass the method value to link_to helper
+2. override the `Link` sort of partials to pass the method value to `link_to` helper
 ```ruby
 = link_to page, url, :method => method
 ```
 OK? Works?
 
 ## How to paginate an Array?
-I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs, but what if you have to pagerize something that is not an AR::Relation?
+I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to pagerize something that is not an AR::Relation?
 OK, don't worry. You're using Ruby. 
 ```ruby
 arr = (1..100).to_a
@@ -73,3 +74,22 @@ arr[((page - 1) * per_page)...(page * per_page)] #=> [11, 12, 13, 14, 15, 16, 17
 ```
 
 Who needs a special gem or plugin just for doing this?
+
+## But I still want to paginate an Array by any means
+OK, You're using Ruby. Something like this would do the work. Perhaps.
+```ruby
+    @users = User.order(:created_at).page(params[:page]).all
+    @users.instance_eval <<-EVAL
+      def current_page
+        #{params[:page] || 1}
+      end
+      def num_pages
+        #{User.count}
+      end
+      def limit_value                                                                               
+        20
+      end
+EVAL
+```
+
+I'm not promising that this *should* work, but I'm just pointing out that you don't have to implement `AbstractFactoryFactoryInterfaces` to act like a paginatable collection.
