@@ -1,4 +1,4 @@
-## Don't forget to add an order scope
+## ☇ Don't forget to add an order scope
 Kaminari internally uses AR's `limit` and `offset`. That means, uses `limit` and `offset` clause on SQL query. So, make sure to chain your pagination query with an order scope. For those of you who aren't sure what I mean, the following document will help you understand the point.
 
 [http://www.postgresql.org/docs/9.0/static/sql-select.html#SQL-LIMIT ](http://www.postgresql.org/docs/9.0/static/sql-select.html#SQL-LIMIT )
@@ -16,7 +16,7 @@ class Book < ActiveRecord::Base
 end
 ```
 
-## Specifying default per_page
+## ☇ Specifying default per_page
 Since version 0.9.6, you can specify default `per_page` value per each model using a declarative DSL method `paginates_per`.
 ```ruby
 class Book < ActiveRecord::Base
@@ -24,7 +24,7 @@ class Book < ActiveRecord::Base
 end
 ```
 
-## AR::Base#all is not a scope!
+## ☇ AR::Base#all is not a scope!
 As `AR::Base#all` unfortunately returns an Array unlike DM, you can not do this:
 ```ruby
 User.all.page 2
@@ -33,7 +33,7 @@ User.all.page 2
 
 Let me tell you once again, `AR::Base#all` returns an Array. This is an FAQ, but not my fault!
 
-## How to "autopagerize" my views?
+## ☇ How to "autopagerize" my views?
 I guess you're all heavy addict of the life-changing [autopagerize](http://userscripts.org/scripts/show/8551) browser extension, right?
 So, here's a recipe that makes your website "autopagerizing".
 
@@ -48,8 +48,8 @@ So, here's a recipe that makes your website "autopagerizing".
 
 That's all. You'll realize your app starts working like Twitter! Hey, what a WEB 2.0!! It's paginating without clicking on any links! (so far as you're using  "autopagirized" browser)
 
-## POST links?
-I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for pagerizing. Oh, dear. Then,
+## ☇ POST links?
+I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable stupid situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for pagerizing. Oh, dear. Then,
 
 1. pass :method => :post option to the paginator
 ```
@@ -62,7 +62,7 @@ I never recommend you to do this. It's a horribly bad design. But you may someti
 ```
 OK? Works?
 
-## How to paginate an Array?
+## ☇ How to paginate an Array?
 I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to pagerize something that is not an AR::Relation?
 OK, don't worry. You're using Ruby. 
 ```ruby
@@ -75,7 +75,7 @@ arr[((page - 1) * per_page)...(page * per_page)] #=> [11, 12, 13, 14, 15, 16, 17
 
 Who needs a special gem or plugin just for doing this?
 
-## But I still want to paginate an Array by any means
+## ☇ But I still want to paginate an Array by any means
 OK, You're using Ruby. Something like this would do the work. Perhaps.
 ```ruby
     @users = User.order(:created_at).page(params[:page]).all
@@ -92,4 +92,4 @@ OK, You're using Ruby. Something like this would do the work. Perhaps.
 EVAL
 ```
 
-I'm not promising that this *should* work, but I'm just pointing out that you don't have to implement `AbstractFactoryFactoryInterfaces` to act like a paginatable collection.
+I'm not promising that this *should* work, but I'm just pointing out that you don't have to implement `AbstractFactoryFactoryInterfaces` to make it act like a paginatable collection.
