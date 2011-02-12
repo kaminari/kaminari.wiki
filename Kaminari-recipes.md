@@ -23,6 +23,7 @@ class Book < ActiveRecord::Base
   paginates_per 50
 end
 ```
+I still wonder whether this is grammatically correct and makes sense as an English phrase. I would appreciate if anyone can suggest me a better declarative method name for this feature.
 
 ## ☇ AR::Base#all is not a scope!
 As `AR::Base#all` unfortunately returns an Array unlike DM, you can not do this:
