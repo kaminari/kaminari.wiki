@@ -64,7 +64,7 @@ I never recommend you to do this. It's a horribly bad design. But you may someti
 OK? Works?
 
 ## ☇ How to paginate an Array? I need `page` and `per` for Array class
-I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to pagerize something that is not an AR::Relation?
+I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to paginate something that is not an AR::Relation?
 OK, don't worry. You're using Ruby. 
 ```ruby
 arr = (1..100).to_a
