@@ -85,7 +85,7 @@ OK, You're using Ruby. Something like this would do the work. Perhaps.
         #{params[:page] || 1}
       end
       def num_pages
-        #{User.count}
+        count
       end
       def limit_value                                                                               
         20
