@@ -1,4 +1,6 @@
-## ☇ Don't forget to add an order scope
+Here are tons of tips and howtos for Kaminari users!
+
+# ☇ Don't forget to add an order scope
 Kaminari internally uses AR's `limit` and `offset`. That means, uses `limit` and `offset` clause on SQL query. So, make sure to chain your pagination query with an order scope. For those of you who aren't sure what I mean, the following document will help you understand the point.
 
 　
@@ -22,7 +24,7 @@ end
 ```
 
 　
-## ☇ Specifying default per_page
+# ☇ Specifying default per_page
 Since version 0.9.6, you can specify default `per_page` value per each model using a declarative DSL method `paginates_per`.
 ```ruby
 class Book < ActiveRecord::Base
@@ -32,7 +34,7 @@ end
 I still wonder whether this is grammatically correct and makes sense as an English phrase. I would appreciate if anyone can suggest me a better declarative method name for this feature.
 
 　
-## ☇ AR::Base#all is not a scope!
+# ☇ AR::Base#all is not a scope!
 As `AR::Base#all` unfortunately returns an Array unlike DM, you can not do this:
 ```ruby
 User.all.page 2
@@ -42,7 +44,7 @@ User.all.page 2
 Let me tell you once again, `AR::Base#all` returns an Array. This is an FAQ, but not my fault!
 
 　
-## ☇ Dealing with labels for I18n and non-I18n apps
+# ☇ Dealing with labels for I18n and non-I18n apps
 As described in [README](https://github.com/amatsuda/kaminari/blob/master/README.rdoc), the default labels for `previous`, `...` and `next` are stored in the I18n yaml inside the engine, and rendered through I18n API.
 In fact this feature is not only for "international" apps but for everybody who wants to change the words on the labels.
 For example, if you want to change the `prev_label` to '<-', you don't have to override the whole partial template. Just add it to your locale file with en locale.
@@ -54,8 +56,8 @@ For example, if you want to change the `prev_label` to '<-', you don't have to o
 ```
 
 　
-## ☇ How to "autopagerize" my views?
-I guess you're all heavy addict of the life-changing [autopagerize](http://userscripts.org/scripts/show/8551) browser extension, right?
+# ☇ How to "autopagerize" my views?
+I suppose you're all heavy addict of the life-changing [autopagerize](http://userscripts.org/scripts/show/8551) browser extension, right?
 So, here's a recipe that makes your website "autopagerizing".
 
 1. surround your repeating contents by a div with class="autopagerize_page_element"
@@ -70,7 +72,7 @@ So, here's a recipe that makes your website "autopagerizing".
 That's all. You'll realize your app starts working like Twitter! Hey, what a WEB 2.0!! It's paginating without clicking on any links! (so far as you're using  "autopagirized" browser)
 
 　
-## ☇ POST links?
+# ☇ POST links?
 I never recommend you to do this. It's a horribly bad design. But you may sometimes encounter an [unreasonable stupid situation](http://developers.facebook.com/docs/canvas/post) that you are required to create POST links for paginating. Oh, dear. Then,
 
 1. pass :method => :post option to the paginator
@@ -85,7 +87,7 @@ I never recommend you to do this. It's a horribly bad design. But you may someti
 OK? Works?
 
 　
-## ☇ Overriding partials
+# ☇ Overriding partials
 This is a bit complex, but you might get the idea seeing this diagram.
 ![Kaminari tags diagram](https://cacoo.com/diagrams/Nbj1ehI27ugBYFDv-8B052.png)
 
@@ -93,7 +95,7 @@ You can override each tag's partial template by putting a file with proper name 
 More explanation will be coming soon (or not soon).
 
 　
-## ☇ How to paginate an Array? I need "page" and "per" for Array class
+# ☇ How to paginate an Array? I need "page" and "per" for Array class
 I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to paginate something that is not an AR::Relation?
 OK, don't worry. You're using Ruby. 
 ```ruby
@@ -107,7 +109,7 @@ arr[((page - 1) * per_page)...(page * per_page)] #=> [11, 12, 13, 14, 15, 16, 17
 Who needs a special gem or plugin just for doing this?
 
 　
-## ☇ But I still want to paginate an Array by any means. How can I render the paginator?
+# ☇ But I still want to paginate an Array by any means. How can I render the paginator?
 OK, You're using Ruby. Something like this would do the work. Perhaps.
 ```ruby
     @users = User.order(:created_at).page(params[:page]).all
