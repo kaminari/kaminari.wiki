@@ -34,6 +34,17 @@ User.all.page 2
 
 Let me tell you once again, `AR::Base#all` returns an Array. This is an FAQ, but not my fault!
 
+## ☇ Dealing with labels for I18n and non-I18n apps
+As described in [README](https://github.com/amatsuda/kaminari/blob/master/README.rdoc), the default labels for `previous`, `...` and `next` are stored in the I18n yaml inside the engine, and rendered through I18n API.
+In fact this feature is not only for "international" apps but for everybody who wants to change the words on the labels.
+For example, if you want to change the `prev_label` to '<-', you don't have to override the whole partial template. Just add it to your locale file with en locale.
+```yaml
+  en:
+    views:
+      pagination:
+        previous: "<-"
+```
+
 ## ☇ How to "autopagerize" my views?
 I guess you're all heavy addict of the life-changing [autopagerize](http://userscripts.org/scripts/show/8551) browser extension, right?
 So, here's a recipe that makes your website "autopagerizing".
@@ -45,7 +56,7 @@ So, here's a recipe that makes your website "autopagerizing".
     - @books.each do |book|   or something
 ```
 
-2. place a paginate helper below
+2. place the paginate helper below
 
 That's all. You'll realize your app starts working like Twitter! Hey, what a WEB 2.0!! It's paginating without clicking on any links! (so far as you're using  "autopagirized" browser)
 
@@ -54,7 +65,7 @@ I never recommend you to do this. It's a horribly bad design. But you may someti
 
 1. pass :method => :post option to the paginator
 ```
-<%= paginate @users, :method => :post %>
+= paginate @users, :method => :post
 ```
 
 2. override the `Link` sort of partials to pass the method value to `link_to` helper
@@ -63,7 +74,7 @@ I never recommend you to do this. It's a horribly bad design. But you may someti
 ```
 OK? Works?
 
-## ☇ How to paginate an Array? I need `page` and `per` for Array class
+## ☇ How to paginate an Array? I need "page" and "per" for Array class
 I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to paginate something that is not an AR::Relation?
 OK, don't worry. You're using Ruby. 
 ```ruby
