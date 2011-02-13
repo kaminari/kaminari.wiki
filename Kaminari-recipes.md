@@ -74,6 +74,12 @@ I never recommend you to do this. It's a horribly bad design. But you may someti
 ```
 OK? Works?
 
+## ☇ Overriding partials
+This is a bit complex, but you might get the idea seeing this diagram.
+![Kaminari tags diagram](https://cacoo.com/diagrams/Nbj1ehI27ugBYFDv-8B052.png)
+You can override each tag's partial template by putting a file with proper name into app/views/kaminari/ directory.
+More explanation will be coming soon (or not soon).
+
 ## ☇ How to paginate an Array? I need "page" and "per" for Array class
 I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to paginate something that is not an AR::Relation?
 OK, don't worry. You're using Ruby. 
