@@ -89,9 +89,6 @@ OK? Works?
 
 　
 # ☇ Overriding partials
-This is a bit complex, but you might get the idea seeing this diagram.
-![Kaminari tags diagram](https://cacoo.com/diagrams/Nbj1ehI27ugBYFDv-8B052.png)
-
 You can override each tag's partial template by putting a file with proper name into app/views/kaminari/ directory.
 More explanation will be coming soon (or not soon).
 
