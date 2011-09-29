@@ -126,6 +126,8 @@ EVAL
 
 I'm not promising that this *should* work, but I'm just pointing out that you don't have to implement `AbstractFactoryFactoryInterfaces` to make it act like a paginatable collection.
 
+You may want to look at the "Paginating a generic Array object" section of https://github.com/amatsuda/kaminari/blob/master/README.rdoc for another way to do this.
+
 # ☇ Using Kaminari with InheritedResources
 
 It's dead easy to add pagination to inherited resources. First, make sure you list 'inherited_resources', 'kaminari' and 'has_scope' in your Gemfile.
