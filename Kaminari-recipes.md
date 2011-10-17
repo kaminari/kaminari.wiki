@@ -130,7 +130,7 @@ You may want to look at the "Paginating a generic Array object" section of https
 
 # ☇ Using Kaminari with InheritedResources
 
-It's dead easy to add pagination to inherited resources. First, make sure you list 'inherited_resources', 'kaminari' and 'has_scope' in your Gemfile.
+It's dead easy to add pagination to [inherited_resources](https://github.com/josevalim/inherited_resources). First, make sure you list `inherited_resources`, `kaminari` and `has_scope` in your Gemfile.
 
 Then, create a simple controller like this:
 
