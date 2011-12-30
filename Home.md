@@ -1,5 +1,5 @@
 # ☇ What is Kaminari?
-Kaminari (雷) is a Japanese word meaning "thunder".
+Kaminari (雷) is a Japanese word meaning "thunder". :zap:
 
 # ☇ Resources
 ##  [[Kaminari recipes]]
