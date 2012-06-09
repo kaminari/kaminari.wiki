@@ -1,5 +1,4 @@
 
-
 ## ☇ Before Starting Contributing
 Before you start contributing to Kaminari, you should check out the latest master to make sure the feature hasn't been implemented or the bug hasn't been fixed yet.You should also check out the issue tracker to make sure someone already hasn't requested it and/or contributed it. There might be fixes/features on these places.
 
@@ -16,10 +15,17 @@ Before you start contributing to Kaminari, you should check out the latest maste
     bundle exec rake spec:all
     ```
 
-    If you want to run each set of tests for each ORM library, just place `BUNDLE_GEMFILE=gemfiles/...` like this:
+    If you want to run each set of tests for each ORM library, just use the corresponding tasks:
 
     ```
-    BUNDLE_GEMFILE=gemfiles/active_record_32.gemfile bundle exec rake spec
+    bundle exec rake spec:active_record_30
     ```
+
+    To see the complete list of supported ORMs:
+
+    ```
+    bundle exec rake -T
+    ```
+
 
 * Please try not to mess with the Rakefile, version, or history. If you want to have your own version, or is otherwise necessary, that is fine, but please isolate to its own commit so I can cherry-pick around it.
