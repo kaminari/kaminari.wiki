@@ -92,10 +92,17 @@ OK? Works?
 You can override each tag's partial template by putting a file with proper name into app/views/kaminari/ directory.
 More explanation will be coming soon (or not soon).
 
-　
-# ☇ How to paginate an Array? I need "page" and "per" for Array class
-I'm sorry but Kaminari never does that for you. Kaminari is just a scope. I believe this covers 95% of your needs. But, what if you have to paginate something that is not an AR::Relation?
-OK, don't worry. You're using Ruby. 
+
+# ☇ How do I paginate an Array?
+Kaminari provides an Array wrapper class that adapts a generic Array object to the <tt>paginate</tt> view helper.
+
+```ruby
+Kaminari.paginate_array(my_array_object).page(params[:page]).per(10)
+```
+
+For more information on this, you may want to look at the "Paginating a generic Array object" section of https://github.com/amatsuda/kaminari/blob/master/README.rdoc
+
+Keep in mind though that it is fairly easy to paginate an array in Ruby without using Kaminari.
 ```ruby
 arr = (1..100).to_a
 page, per_page = 1, 10
@@ -125,8 +132,6 @@ EVAL
 ```
 
 I'm not promising that this *should* work, but I'm just pointing out that you don't have to implement `AbstractFactoryFactoryInterfaces` to make it act like a paginatable collection.
-
-You may want to look at the "Paginating a generic Array object" section of https://github.com/amatsuda/kaminari/blob/master/README.rdoc for another way to do this.
 
 # ☇ Using Kaminari with InheritedResources
 
