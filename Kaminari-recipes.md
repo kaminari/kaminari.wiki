@@ -17,9 +17,18 @@ Book.order('published_at').page(3).per(10)
 ```
 
 Of course `default_scope` works great with Kaminari for this purpose.
+
+Rails 3:
 ```ruby
 class Book < ActiveRecord::Base
   default_scope order('published_at')
+end
+```
+
+Rails 4:
+```ruby
+class Book < ActiveRecord::Base
+  default_scope ->{ order('published_at') }
 end
 ```
 
@@ -42,7 +51,7 @@ User.all.page 2
 #=> NoMethodError: undefined method `page' for #<Array:0x1017a9e80>
 ```
 
-Let me tell you once again, `AR::Base#all` returns an Array. This is an FAQ, but not my fault!
+Let me tell you once again, `AR::Base#all` returns an Array (if you are using Rails 3, in Rails 4 `AR::Base#all` returns relation so you could use `page` and so on it). This is an FAQ, but not my fault!
 
 　
 # ☇ Dealing with labels for I18n and non-I18n apps
