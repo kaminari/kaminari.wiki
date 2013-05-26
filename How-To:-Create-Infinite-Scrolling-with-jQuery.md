@@ -19,7 +19,7 @@ $ rails generate jquery:install --ui
 Download 'jquery.sausage' and add it along with 'jquery' and 'jquery-ui' to your `javascript_include_tag`.
 
 ``` sh
-$ curl -o public/javascripts/jquery.sausage.js http://christophercliff.github.com/sausage/jquery.sausage.js
+$ curl -o public/javascripts/jquery.sausage.js http://christophercliff.com/sausage/jquery.sausage.js
 ```
 
 Let's create a model, which will be used to showcase the infinite scrolling and migrate the database.
