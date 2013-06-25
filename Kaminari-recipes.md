@@ -158,16 +158,13 @@ module Kaminari
   module PaginatableRelationToPaginatableArray
     def to_paginatable_array
       relation = self
-      PaginatableArray.new(self).tap do |array|
+      PaginatableArray.new(self, total_count: relation.total_count).tap do |array|
         array.singleton_class.class_eval do
           define_method :current_page do
             relation.current_page
           end
           define_method :total_pages do
             relation.total_pages
-          end
-          define_method :total_count do
-            relation.total_count
           end
           define_method :limit_value do
             relation.limit_value
