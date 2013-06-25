@@ -142,6 +142,49 @@ EVAL
 
 I'm not promising that this *should* work, but I'm just pointing out that you don't have to implement `AbstractFactoryFactoryInterfaces` to make it act like a paginatable collection.
 
+If you want to be able to convert a Relation that has already been paginated into an Array, and still preserve all of the pagination data (so that you don't get an error in your view about missing method current_page, etc.), you can do this:
+
+```ruby
+class UsersController
+  def index
+    @users_scope = User.order(:created_at).page(params[:page])
+    @users = @users_scope.extend(Kaminari::PaginatableRelationToPaginatableArray).to_paginatable_array
+  end
+end
+```
+
+```ruby
+module Kaminari
+  module PaginatableRelationToPaginatableArray
+    def to_paginatable_array
+      relation = self
+      PaginatableArray.new(self).tap do |array|
+        array.singleton_class.class_eval do
+          define_method :current_page do
+            relation.current_page
+          end
+          define_method :total_pages do
+            relation.total_pages
+          end
+          define_method :total_count do
+            relation.total_count
+          end
+          define_method :limit_value do
+            relation.limit_value
+          end
+          define_method :offset_value do
+            relation.offset_value
+          end
+          define_method :last_page? do
+            relation.last_page?
+          end
+        end
+      end
+    end
+  end
+end
+```
+
 # ☇ Using Kaminari with InheritedResources
 
 It's dead easy to add pagination to [inherited_resources](https://github.com/josevalim/inherited_resources). First, make sure you list `inherited_resources`, `kaminari` and `has_scope` in your Gemfile.
