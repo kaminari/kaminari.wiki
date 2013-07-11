@@ -1,4 +1,3 @@
-# How To: Create Infinite Scrolling with jQuery
 
 ## Introduction
 This tutorial shows how to create infinite scrolling pages using [Kaminari](https://github.com/amatsuda/kaminari), [jQuery](http://jquery.com) and [sausage](http://christophercliff.github.com/sausage).
