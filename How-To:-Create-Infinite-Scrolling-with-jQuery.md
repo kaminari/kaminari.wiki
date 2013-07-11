@@ -1,117 +1,179 @@
 
 ## Introduction
-This tutorial shows how to create infinite scrolling pages using [Kaminari](https://github.com/amatsuda/kaminari), [jQuery](http://jquery.com) and [sausage](http://christophercliff.github.com/sausage).
+
+This tutorial is designed to get you up and running with a basic Rails application with endless scrolling for blog posts. We will use [Kaminari](https://github.com/amatsuda/kaminari) for pagination, and [Infinite Scroll](https://github.com/paulirish/infinite-scroll) for the JavaScript functionality.
+
+You can find the full source code for this demonstration at [github.com/zzak/endless-kaminari-demo](https://github.com/zzak/endless-kaminari-demo).
+
+**Please note that we will also be using Rails 4, in case that makes a difference** It may affect how your controller looks when it is generated.
 
 ## Tutorial
-Create a new rails application. We will be using jQuery, so skip the prototype files.
 
-``` sh
-$ rails new endless_page -J
+Start by creating a new rails application.
+
+```sh
+$ rails new endless_kaminari
 ```
 
-Add 'jquery-rails' and 'kaminari' to the Gemfile and run the `bundle` command. Run the jQuery-generator to download the necessary files and setup rails to use jQuery.
+Don't forget to change into your new application's directory before continuing with this tutorial.
 
-``` sh
-$ rails generate jquery:install --ui
+```sh
+$ cd endless_kaminari
 ```
 
-Download 'jquery.sausage' and add it along with 'jquery' and 'jquery-ui' to your `javascript_include_tag`.
+### Dependencies
 
-``` sh
-$ curl -o public/javascripts/jquery.sausage.js http://christophercliff.com/sausage/jquery.sausage.js
+Add 'kaminari' to your Gemfile and run the `bundle` command.
+
+```sh
+$ echo "gem 'kaminari'" >> Gemfile
+$ bundle
 ```
+
+Run the jQuery generator to download the necessary files and setup your Rails app to use jQuery.
+
+```sh
+$ rails generate jquery:install
+```
+
+Last thing we will need is the Infinite Scroll plugin.
+
+```sh
+$ curl -k -o vendor/assets/javascripts/jquery.infinitescroll.js https://raw.github.com/paulirish/infinite-scroll/master/jquery.infinitescroll.js
+```
+
+We can quickly add this to our application like so:
+
+```sh
+$ echo "//= require jquery.infinitescroll" >> app/assets/javascripts/application.js
+```
+
+### Creating Posts
 
 Let's create a model, which will be used to showcase the infinite scrolling and migrate the database.
 
-``` sh
-$ rails generate scaffold Article title:string author:string body:text
+```sh
+$ rails generate scaffold Post title:string author:string body:text
 $ rake db:migrate
 ```
 
-I use the [populator](https://github.com/ryanb/populator) and [ffaker](https://github.com/EmmanuelOga/ffaker) gems to fill the database with random data, but this step is only required for showcasing the infinite scrolling. Run `rake db:populate` if you want to do the same.
+In order to populate our database with some dummy data, we will use the SecureRandom module from Ruby's standard library. Add the following code to your `db/seeds.rb` file:
 
-In the next step we have to edit the scaffolded controller. We update the index-action so it looks like that:
+```ruby
+require 'securerandom'
 
-``` ruby
-def index
-  @articles = Article.order(:created_at).page(params[:page])
-
-  respond_to do |format|
-    format.js
-    format.html # index.html.erb
-    format.xml  { render :xml => @articles }
-  end
+75.times do
+  Post.create(
+    :title => "My Post #{SecureRandom.hex(2)}",
+    :author => SecureRandom.hex(6),
+    :body => SecureRandom.hex(32)
+  )
 end
 ```
 
-We are now using pagination powered by Kaminari in the index action. We also make sure that our index-action responds to requests sent from Javascript. In the next step we move the rendering of an article into a partial named '_article.html.erb'. Mine looks like this:
+Then run `rake db:seed` to complete this step.
 
-``` html
-<div class='article'>
-  <h3><%= article.title %></h3>
-  <div class='author'>by <%= article.author %></div>
-  <div class='date'>by <%= article.created_at.to_s(:long) %></div>
-  <p>
-    <%= article.body %>
-  </p>
-</div>
+### Controller
+
+In this step we're just going to change the `index` action of our `PostsController` to use Kaminari. It should end up looking like this:
+
+```ruby
+# app/controllers/posts_controller.rb
+
+# ...
+
+# GET /posts
+# GET /posts.json
+def index
+  @posts = Post.order(:created_at).page(params[:page])
+end
+
+# ... more actions
 ```
 
-We can now use this partial to render the articles in 'index.html.erb' using the following command. The div with a class of 'page' is important for sausage. It is used to determine the different pages for the navigation on the right.
+### Views
 
-``` html
-<div id='articles'>
-  <div class='page'>
-    <%= render @articles %>
-  </div>
-</div>
+Now that we have Kaminari set up in our controller, we need to add the pagination to the `index` view:
+
+```sh
+$ echo '<%= paginate @posts %>' >> app/views/posts/index.html.erb
 ```
 
-Now it is time to use sausage to implement the infinite scrolling. Add the following Javascript to the bottom of 'index.html.erb'.
+We're also going to add a few classes that we will need for the JavaScript, and extract the `@posts` view to a partial (`app/views/posts/_post.html.erb`).
 
-``` js
-<script type="text/javascript">
-(function() {
-  var page = 1,
-      loading = false;
+Your `index` view should end up looking like this, **please note the `id="posts"` on the `table` and `class="page"` on the `tbody`**:
 
-  function nearBottomOfPage() {
-    return $(window).scrollTop() > $(document).height() - $(window).height() - 200;
-  }
+```ruby
+# app/views/posts/index.html.erb
 
-  $(window).scroll(function(){
-    if (loading) {
-      return;
-    }
+<h1>Listing posts</h1>
 
-    if(nearBottomOfPage()) {
-      loading=true;
-      page++;
-      $.ajax({
-        url: '/articles?page=' + page,
-        type: 'get',
-        dataType: 'script',
-        success: function() {
-          $(window).sausage('draw');
-          loading=false;
-        }
-      });
-    }
-  });
+<table id="posts">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Body</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
 
-  $(window).sausage();
-}());
-</script>
+  <tbody class="page">
+    <%= render @posts %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Post', new_post_path %>
+<%= paginate @posts %>
 ```
 
-The snippet is pretty straightforward. It checks if the user scrolled to the bottom of the page. If that is the case, an ajax-request is sent to the `ArticlesController` requesting the next page. After the ajax-request is completed successfully the sausage-navigation is redrawn. One last piece is missing. When the ajax-request is sent to the `ArticlesController` we need to append the next page of articles. We need to create a file named 'index.js.erb' to achieve this goal.
+The extracted partial should end up looking like this:
 
-``` js
-$("#articles").append("<div class='page'><%= escape_javascript(render(@articles)) %></div>");
+```ruby
+# app/views/posts/_post.html.erb
+<tr class="post">
+  <td><%= post.title %></td>
+  <td><%= post.author %></td>
+  <td><%= post.body %></td>
+  <td><%= link_to 'Show', post %></td>
+  <td><%= link_to 'Edit', edit_post_path(post) %></td>
+  <td><%= link_to 'Destroy', post, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+</tr>
 ```
 
-Now we have an application featuring infinite scrolling in only a couple lines of code. It is easy to modify this example to use a Twitter-like 'read more'-link instead of infinite scrolling.
+**Note the `class="post"` on the table-row, this will be important for our JavaScript later.**
 
-## Notes
-* The code for this example application can be found [here](https://www.github.com/fschwahn/endless_page).
-* This tutorial was inspired by [Railscast episode 114](http://railscasts.com/episodes/114-endless-page).
+The last view that we will need is the `index` view for our JavaScript request to append the new results. Given our current scaffolding views in the previous examples, it should look something like this:
+
+```ruby
+# app/views/posts/index.js.erb
+$("#posts").append("<tbody class='page'><%= escape_javascript(render(@posts)) %></tbody>");
+```
+
+**Note we are using the same `tbody` tag as the `index.html.erb` view.**
+
+### JavaScript
+
+Now it's time to tie it all together with some simple JavaScript. Add the following to your `posts.js.coffee`:
+
+```coffee
+# app/assets/javascripts/posts.js.coffee
+
+$(document).ready ->
+  $("#posts").infinitescroll
+    navSelector: "nav.pagination" # selector for the paged navigation (it will be hidden)
+    nextSelector: "nav.pagination a[rel=next]" # selector for the NEXT link (to page 2)
+    itemSelector: "#posts tr.post" # selector for all items you'll retrieve
+
+# Place all the behaviors and hooks related to the matching controller here.
+# All this logic will automatically be available in application.js.
+# You can use CoffeeScript in this file: http://coffeescript.org/
+```
+
+**Note we are using CoffeeScript in this example.**
+
+We should now have a working application featuring infinite scrolling and kaminari. If you have any issues with this code, or kaminari, please report them to the [issue tracker](http://github.com/amatsuda/kaminari/issues).
