@@ -1,0 +1,47 @@
+Kaminari is shipped with a locale file in English (en) that defines words like Previous, Next, Last and the other strings that the gem outputs.
+
+Below are some user-contributed locales which may be of use. The gem [does not maintain locales](https://github.com/amatsuda/kaminari/pull/423) itself and the examples here may be outdated, so [check the master copy](https://github.com/amatsuda/kaminari/blob/master/config/locales/kaminari.yml) to make sure you have every string covered.  If you write a new locale, please consider sharing it here.
+
+To use, paste into a file like `config/locales/kaminari-de.yml` or include in your current locale file.
+
+## de - German
+```yaml
+de:
+  views:
+    pagination:
+      first: "&laquo; Erste"
+      last: "Letzte &raquo;"
+      previous: "&lsaquo; Vorherige"
+      next: "Nächste &rsaquo;"
+      truncate: "&hellip;"
+  helpers:
+    page_entries_info:
+      one_page:
+        display_entries:
+          zero: "Keine %{entry_name} gefunden"
+          one: "Zeige <b>1</b> %{entry_name} an"
+          other: "Zeige <b>alle %{count}</b> %{entry_name} an"
+      more_pages:
+        display_entries: "Zeige %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> von insgesamt an <b>%{total}</b>"
+```
+
+## en-GB - British English
+```yaml
+en-GB:
+  views:
+    pagination:
+      first: "&laquo; First"
+      last: "Last &raquo;"
+      previous: "&lsaquo; Prev"
+      next: "Next &rsaquo;"
+      truncate: "&hellip;"
+  helpers:
+    page_entries_info:
+      one_page:
+        display_entries:
+          zero: "No %{entry_name} found"
+          one: "Displaying <b>1</b> %{entry_name}"
+          other: "Displaying <b>all %{count}</b> %{entry_name}"
+      more_pages:
+        display_entries: "Displaying %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> of <b>%{total}</b> in total"
+```
