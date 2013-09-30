@@ -46,9 +46,9 @@ en-GB:
         display_entries: "Displaying %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> of <b>%{total}</b> in total"
 ```
 
-## fr-FR - French
+## fr - French
 ```yaml
-en-GB:
+fr:
   views:
     pagination:
       first: "&laquo; Première"
