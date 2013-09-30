@@ -64,5 +64,5 @@ fr:
           one: "Affichage de <b>1</b> %{entry_name}"
           other: "Affichage des <b>%{count}</b> %{entry_name}"
       more_pages:
-        display_entries: "%{entry_name} <b>%{first}&nbsp; à &nbsp;%{last}</b> affiché(e)s sur <b>%{total}</b> au total"
+        display_entries: "%{entry_name} <b>%{first}</b> à <b>%{last}</b> affiché(e)s sur <b>%{total}</b> au total"
 ```
