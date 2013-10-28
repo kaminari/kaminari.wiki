@@ -66,3 +66,24 @@ fr:
       more_pages:
         display_entries: "%{entry_name} <b>%{first}</b> à <b>%{last}</b> affiché(e)s sur <b>%{total}</b> au total"
 ```
+
+## ru - Russian
+```yaml
+ru:
+  views:
+    pagination:
+      first: "&laquo; Первая"
+      last: "Последняя &raquo;"
+      previous: "&lsaquo; Пред."
+      next: "Следующая &rsaquo;"
+      truncate: "&hellip;"
+  helpers:
+    page_entries_info:
+      one_page:
+        display_entries:
+          zero: "%{entry_name.capitalize} не найдено"
+          one: "Отображаем <b>1</b> %{entry_name}"
+          other: "Отображаем <b>все %{count}</b> %{entry_name}"
+      more_pages:
+        display_entries: "Отображаем %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> из <b>%{total}</b> всего"
+```
