@@ -82,8 +82,8 @@ ru:
       one_page:
         display_entries:
           zero: "%{entry_name.capitalize} не найдено"
-          one: "Отображаем <b>1</b> %{entry_name}"
-          other: "Отображаем <b>все %{count}</b> %{entry_name}"
+          one: "Отображение <b>1</b> %{entry_name}"
+          other: "Отображение <b>все %{count}</b> %{entry_name}"
       more_pages:
-        display_entries: "Отображаем %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> из <b>%{total}</b> всего"
+        display_entries: "Отображение %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> из <b>%{total}</b> всего"
 ```
