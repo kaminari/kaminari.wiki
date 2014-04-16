@@ -8,3 +8,5 @@ Kaminari (雷) is a Japanese word meaning "thunder".
 　　the README
 ## [[Internationalization and Locales]]
 　　user-contributed translations
+## [[Contributing to Kaminari|How To: Contributing to Kaminari]]
+　　help Kaminari development
