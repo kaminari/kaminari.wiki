@@ -193,3 +193,8 @@ Then, create a simple controller like this:
     end
 
 And you're done! Look at the READMEs of the specific gems to learn more.
+
+
+# ☇ Creating an "infinite scrolling"
+
+Check out [[How To: Create Infinite Scrolling with jQuery]].
