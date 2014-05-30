@@ -1,4 +1,3 @@
-
 ## Introduction
 
 This tutorial is designed to get you up and running with a basic Rails application with endless scrolling for blog posts. We will use [Kaminari](https://github.com/amatsuda/kaminari) for pagination, and [Infinite Scroll](https://github.com/paulirish/infinite-scroll) for the JavaScript functionality.
@@ -39,7 +38,7 @@ $ rails generate jquery:install
 Last thing we will need is the Infinite Scroll plugin.
 
 ```sh
-$ curl -k -o vendor/assets/javascripts/jquery.infinitescroll.js https://raw.github.com/paulirish/infinite-scroll/master/jquery.infinitescroll.js
+$ curl -k -o vendor/assets/javascripts/jquery.infinitescroll.js https://raw.githubusercontent.com/paulirish/infinite-scroll/master/jquery.infinitescroll.js
 ```
 
 We can quickly add this to our application like so:
