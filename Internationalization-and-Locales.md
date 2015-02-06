@@ -147,5 +147,5 @@ zh-TW:
           one: "顯示 <b>1</b> 筆 %{entry_name}"
           other: "顯示 <b>全部 %{count}</b> 筆 %{entry_name}"
       more_pages:
-        display_entries: "顯示 <b>%{total}</b> %{entry_name} 中的第 <b>%{first}&nbsp;-&nbsp;%{last}</b> 筆"
+        display_entries: "顯示 <b>%{total}</b> 筆 %{entry_name} 中的第 <b>%{first}&nbsp;-&nbsp;%{last}</b> 筆"
 ```
