@@ -6,6 +6,8 @@ You can find the full source code for this demonstration at [github.com/zzak/end
 
 **Please note that we will also be using Rails 4, in case that makes a difference** It may affect how your controller looks when it is generated.
 
+*For an alternate implementation using the simpler [jquery-infinite-pages](https://github.com/magoosh/jquery-infinite-pages) plugin, check the plugin's [README](https://github.com/magoosh/jquery-infinite-pages).*
+
 ## Tutorial
 
 Start by creating a new rails application.
