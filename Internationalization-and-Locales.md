@@ -72,10 +72,10 @@ fr:
 pt-BR:
   views:
     pagination:
-      first: "&laquo; Primeiro"
-      last: "Ultimo &raquo;"
+      first: "&laquo; Primeira"
+      last: "Última &raquo;"
       previous: "&lsaquo; Anterior"
-      next: "Próximo &rsaquo;"
+      next: "Próxima &rsaquo;"
       truncate: "&hellip;"
   helpers:
     page_entries_info:
@@ -83,9 +83,9 @@ pt-BR:
         display_entries:
           zero: "Nenhum %{entry_name} encontrado(a)"
           one: "Exibindo <b>1</b> %{entry_name}"
-          other: "Exibindo <b>todos(as) %{count}</b> %{entry_name}"
+          other: "Exibindo <b>%{count}</b> %{entry_name}"
       more_pages:
-        display_entries: "Exibindo %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> of <b>%{total}</b> no total"
+        display_entries: "Exibindo %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> de <b>%{total}</b> no total"
 ```
 ## ru - Russian
 ```yaml
