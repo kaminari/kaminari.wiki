@@ -1,6 +1,6 @@
 ## Introduction
 
-This tutorial is designed to get you up and running with a basic Rails application with endless scrolling for blog posts. We will use [Kaminari](https://github.com/amatsuda/kaminari) for pagination, and [Infinite Scroll](https://github.com/paulirish/infinite-scroll) for the JavaScript functionality.
+This tutorial is designed to get you up and running with a basic Rails application with endless scrolling for blog posts. We will use [Kaminari](https://github.com/amatsuda/kaminari) for pagination, and [Infinite Scroll](https://github.com/paulirish/infinite-scroll) (no longer maintained) for the JavaScript functionality.
 
 You can find the full source code for this demonstration at [github.com/zzak/endless-kaminari-demo](https://github.com/zzak/endless-kaminari-demo).
 
