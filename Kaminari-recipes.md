@@ -21,7 +21,7 @@ Of course `default_scope` works great with Kaminari for this purpose.
 Rails 3:
 ```ruby
 class Book < ActiveRecord::Base
-  default_scope order('published_at')
+  default_scope { order('published_at') }
 end
 ```
 
