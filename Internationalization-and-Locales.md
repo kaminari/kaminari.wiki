@@ -212,3 +212,27 @@ ja:
       more_pages:
         display_entries: "<b>%{first}&nbsp;-&nbsp;%{last}</b> 全部<b>%{total}</b>個の%{entry_name}が表示されています"
 ```
+
+## fr - French
+
+```yaml
+# Sample localization file for Kaminari. You can override these values in your app's locales file if you want.
+
+fr:
+  views:
+    pagination:
+      first: "&laquo; Première page"
+      last: "Dernière page &raquo;"
+      previous: "&lsaquo; Précédent"
+      next: "Suivant &rsaquo;"
+      truncate: "&hellip;"
+  helpers:
+    page_entries_info:
+      one_page:
+        display_entries:
+          zero: "%{entry_name} introuvable"
+          one: "Visualiser <b>1</b> %{entry_name}"
+          other: "Visualiser <b>tout %{count}</b> %{entry_name}"
+      more_pages:
+        display_entries: "Visualiser %{entry_name} <b>%{first}&nbsp;-&nbsp;%{last}</b> de <b>%{total}</b> au total"
+```
