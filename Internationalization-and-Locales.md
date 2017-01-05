@@ -1,6 +1,6 @@
 Kaminari is shipped with a locale file in English (en) that defines words like Previous, Next, Last and the other strings that the gem outputs.
 
-Below are some user-contributed locales which may be of use. The gem [does not maintain locales](https://github.com/amatsuda/kaminari/pull/423) itself and the examples here may be outdated, so [check the master copy](https://github.com/amatsuda/kaminari/blob/master/config/locales/kaminari.yml) to make sure you have every string covered.  If you write a new locale, please consider sharing it here.
+Below are some user-contributed locales which may be of use. The gem [does not maintain locales](https://github.com/amatsuda/kaminari/pull/423) itself and the examples here may be outdated, so [check the master copy](https://github.com/amatsuda/kaminari/blob/master/kaminari-core/config/locales/kaminari.yml) to make sure you have every string covered.  If you write a new locale, please consider sharing it here.
 
 To use, paste into a file like `config/locales/kaminari-de.yml` or include in your current locale file.
 
