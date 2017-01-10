@@ -4,7 +4,7 @@ Kaminari (雷) is a Japanese word meaning "thunder".
 # ☇ Resources
 ##  [[Kaminari recipes]]
 　　tips & tricks for understanding and using Kaminari better
-##  [Readme](https://github.com/amatsuda/kaminari/blob/master/README.rdoc)
+##  [Readme](https://github.com/amatsuda/kaminari/blob/master/README.md)
 　　the README
 ## [[Internationalization and Locales]]
 　　user-contributed translations
