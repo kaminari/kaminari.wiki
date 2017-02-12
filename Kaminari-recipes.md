@@ -57,7 +57,7 @@ Let me tell you once again, `AR::Base#all` returns an Array (if you are using Ra
 
 　
 # ☇ Dealing with labels for I18n and non-I18n apps
-As described in [README](https://github.com/amatsuda/kaminari/blob/master/README.rdoc), the default labels for `previous`, `...` and `next` are stored in the I18n yaml inside the engine, and rendered through I18n API.
+As described in [README](https://github.com/kaminari/kaminari/blob/master/README.md), the default labels for `previous`, `...` and `next` are stored in the I18n yaml inside the engine, and rendered through I18n API.
 In fact this feature is not only for "international" apps but for everybody who wants to change the words on the labels.
 For example, if you want to change the `prev_label` to '<-', you don't have to override the whole partial template. Just add it to your locale file with en locale.
 ```yaml
@@ -111,7 +111,7 @@ Kaminari provides an Array wrapper class that adapts a generic Array object to t
 Kaminari.paginate_array(my_array_object).page(params[:page]).per(10)
 ```
 
-For more information on this, you may want to look at the "Paginating a generic Array object" section of https://github.com/amatsuda/kaminari/blob/master/README.rdoc
+For more information on this, you may want to look at the "Paginating a generic Array object" section of https://github.com/kaminari/kaminari#paginating-a-generic-array-object
 
 Keep in mind though that it is fairly easy to paginate an array in Ruby without using Kaminari.
 ```ruby
