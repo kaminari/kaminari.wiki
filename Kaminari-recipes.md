@@ -44,7 +44,7 @@ I still wonder whether this is grammatically correct and makes sense as an Engli
 
 ( I suggest `default_page_size`, or `default_per_page`, or `pagination_page_size` )
 
-Also see the [`PageNumber` gem](https://gist.github.com/sshaw/83f7ad7ce9c8f92a833f6d6530a2495c).
+Also see the [`PageNumber` gem](https://github.com/sshaw/page_number).
 
 # ☇ AR::Base#all is not a scope!
 As `AR::Base#all` unfortunately returns an Array unlike DM, you can not do this:
