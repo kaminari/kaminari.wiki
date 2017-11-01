@@ -1,4 +1,4 @@
-# This wiki page is no longer maintained and kept here for historical purposes as jQuery is no longer part of Rails and there are many other good resources on the web. Please also do not use the examples below in production.
+# This wiki page is no longer maintained and kept here only as a record as jQuery is no longer part of Rails and there are many other good resources for implementing infinite scroll on the web today. Please also do not use the examples below in production.
 
 ## Introduction
 
