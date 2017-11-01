@@ -1,3 +1,5 @@
+# This wiki page is no longer maintained and kept here for historical purposes as jQuery is no longer part of Rails and there are many other good resources on the web. Please also do not use the examples below in production.
+
 ## Introduction
 
 This tutorial is designed to get you up and running with a basic Rails application with endless scrolling for blog posts. We will use [Kaminari](https://github.com/amatsuda/kaminari) for pagination, and [Infinite Scroll](https://github.com/paulirish/infinite-scroll) (no longer maintained) for the JavaScript functionality.
