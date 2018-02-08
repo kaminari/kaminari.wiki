@@ -1,11 +1,11 @@
 Here are tons of tips and howtos for Kaminari users!
 
 # ☇ Don't forget to add an order scope
-Kaminari internally uses AR's `limit` and `offset`. That means, uses `limit` and `offset` cause a SQL query. So, make sure to chain your pagination query with an order scope. For those of you who aren't sure what I mean, the following document will help you understand the point.
+Kaminari internally uses AR's `limit` and `offset`. That means, it uses the `limit` and `offset` clauses of the SQL query. So, make sure to chain your pagination query with an order scope. For those of you who aren't sure what I mean, the following document will help you understand the point.
 
 　
 
-> When using LIMIT, it is a good idea to use an ORDER BY clause that constrains the result rows into a unique order. Otherwise you will get an unpredictable subset of the query's rows — you might be asking for the tenth through twentieth rows, but tenth through twentieth in what ordering? You don't know what ordering unless you specify ORDER BY.
+> When using `LIMIT`, it is a good idea to use an `ORDER BY` clause that constrains the result rows into a unique order. Otherwise you will get an unpredictable subset of the query's rows — you might be asking for the tenth through twentieth rows, but tenth through twentieth in what ordering? You don't know what ordering unless you specify ORDER BY.
 
 　　 [http://www.postgresql.org/docs/9.0/static/sql-select.html#SQL-LIMIT ](http://www.postgresql.org/docs/9.0/static/sql-select.html#SQL-LIMIT )
 
