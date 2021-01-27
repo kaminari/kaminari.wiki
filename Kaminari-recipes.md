@@ -47,7 +47,7 @@ I still wonder whether this is grammatically correct and makes sense as an Engli
 Also see the [`PageNumber` gem](https://github.com/sshaw/page_number).
 
 # ☇ In Rails 3 and below, `ActiveRecord::Base#all` is not a scope
-In Rails 4 and up, `ActiveRecord::Base#all` (which moved to `ActiveRecord::Scoping::Named::ClassMethods#all`) returns a relation, so you are able to call scope methods such as `page` on it.
+[In Rails 4](https://guides.rubyonrails.org/4_0_release_notes.html#active-record) and up, `ActiveRecord::Base#all` (which moved to `ActiveRecord::Scoping::Named::ClassMethods#all`) returns an `ActiveRecord::Relation`, so you are able to call scope methods such as `page` on it.
 
 However, `ActiveRecord::Base#all` in Rails 3 and below unfortunately returns an Array, meaning you could not do this:
 ```ruby
@@ -55,7 +55,7 @@ User.all.page 2
 #=> NoMethodError: undefined method `page' for #<Array:0x1017a9e80>
 ```
 
-Let me tell you once again, in Rails 3 and earlier `ActiveRecord::Base#all` returns an Array. This is (was?) a FAQ, but not my fault!
+Let me tell you once again, in Rails 3 and earlier `ActiveRecord::Base#all` returns an Array. This was a FAQ, but not my fault!
 　
 # ☇ Dealing with labels for I18n and non-I18n apps
 As described in [README](https://github.com/kaminari/kaminari/blob/master/README.md), the default labels for `previous`, `...` and `next` are stored in the I18n yaml inside the engine, and rendered through I18n API.
